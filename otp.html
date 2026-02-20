@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        input {
+            height: 25px;
+            width: 25px;
+            text-align: center;
+        }
+
+        section {
+            background-color: white;
+            box-shadow: 0 0 4px 4px gray;
+            height: 150px;
+            width: 200px;
+            display: flex;
+            flex-direction: column;
+          align-items: center;
+          justify-content: space-evenly;
+          gap: 10px;
+          margin: 10px auto;
+          border-radius: 10px;
+        }
+        
+        #but{
+            margin-left: 580px;
+            margin-top: 70px;
+            background-color:aquamarine;
+
+        }
+        button{
+            background-color: rgba(255, 179, 0);
+            border: none;
+            outline: none;
+            padding: 7px 10px;
+            border-radius: 8px;
+        }
+        h1{
+            font-size: 18px;
+        }
+    </style>
+</head>
+
+<body>
+    <button onclick="fun1()" id="but">generate otp</button>
+    <section>
+        <h1 id="ot"></h1>
+        <div> <input type="text" pattern="[0-9]{1}" id="one">
+            <input type="text" pattern="[0-9]{1}" id="two">
+            <input type="text" pattern="[0-9]{1}" id="three">
+            <input type="text" pattern="[0-9]{1}" id="four">
+        </div>
+
+        <button onclick="fun()">verify otp</button>
+        <h1 id="res"></h1>
+    </section>
+    <script>
+        let b = document.getElementById("one")
+        let c = document.getElementById("two")
+        let d = document.getElementById("three")
+        let e = document.getElementById("four")
+        let res = document.getElementById("res")
+        var str ;
+        function fun1() {
+            let inp = document.querySelectorAll("input")
+            inp.forEach(val=>{
+                val.value = ""
+            })
+            let n = Math.floor(Math.random() * 10000)
+            str = String(n).padStart(4, "0")
+
+            let a = document.getElementById("ot")
+            a.innerHTML = str
+
+        }
+        function fun() {
+            if (str[0] == b.value && str[1] == c.value && str[2] == d.value && str[3] == e.value) {
+                res.innerText = "Successful"
+            } else {
+                res.innerText = "wrong"
+
+            }
+        }
+
+
+    </script>
+</body>
+
+</html>
